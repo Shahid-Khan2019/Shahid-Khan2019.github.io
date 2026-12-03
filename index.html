@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shahid Ullah · Data Scientist</title>
+<title>Shahid Ullah | Data Scientist</title>
 <meta name="description" content="Shahid Ullah, Data Science graduate from FAST-NUCES Islamabad. Machine learning, deep learning, NLP, data warehousing and analytics projects, plus three years of lab teaching.">
 <meta property="og:title" content="Shahid Ullah, Data Scientist">
 <meta property="og:description" content="AI, ML, NLP and data engineering projects by a FAST-NUCES Data Science graduate.">
-<meta name="theme-color" content="#15112b">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2315112b'/><circle cx='20' cy='22' r='6' fill='%23ff7a93'/><circle cx='42' cy='20' r='5' fill='%2342e2c0'/><circle cx='32' cy='42' r='7' fill='%23f5c84c'/></svg>">
+<meta property="og:image" content="images/hr-dashboard.jpg">
+<meta name="theme-color" content="#eef2f6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23172338'/><circle cx='20' cy='24' r='7' fill='%232F5E9E' stroke='%23fff' stroke-width='3'/><circle cx='42' cy='20' r='6' fill='%23C2366B' stroke='%23fff' stroke-width='3'/><circle cx='33' cy='43' r='8' fill='%23D9711A' stroke='%23fff' stroke-width='3'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,362 +21,417 @@
 <div class="progress" aria-hidden="true"><span></span></div>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Back to top">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="11" r="4" fill="var(--c1)"/><circle cx="22" cy="10" r="3" fill="var(--c2)"/><circle cx="16" cy="22" r="5" fill="var(--c3)"/></svg>
+  <a class="brand" href="#top" aria-label="Shahid Ullah, back to top">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
     <span>Shahid Ullah</span>
   </a>
   <nav aria-label="Sections">
     <a href="#work">Work</a>
     <a href="#teaching">Teaching</a>
-    <a href="#skills">Skills</a>
+    <a href="#toolkit">Toolkit</a>
     <a href="#background">Background</a>
     <a href="#contact">Contact</a>
   </nav>
-  <button class="kbd-btn" id="openPalette" aria-label="Open quick navigation">
-    <span>Jump to</span><kbd>/</kbd>
-  </button>
+  <button class="jump" id="openPalette" aria-label="Open quick navigation"><span>Jump to</span><kbd>/</kbd></button>
 </header>
 
 <main id="main">
 
-<!-- HERO -->
+<!-- ================= HERO ================= -->
 <section class="hero" id="top">
-  <canvas id="field" aria-hidden="true"></canvas>
-  <h1 class="sr">Shahid Ullah</h1>
-  <div class="hero-copy">
-    <p class="hero-role">Data Science graduate, FAST-NUCES Islamabad</p>
-    <p class="hero-line">I build machine learning models, NLP systems and data pipelines, and I've spent three years teaching others to do the same.</p>
-    <div class="hero-actions">
-      <button class="btn btn-solid" id="clusterBtn" aria-pressed="false">Cluster the points</button>
-      <a class="btn btn-ghost" href="#work">See my projects</a>
+  <div class="chart-frame">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <span class="axis-y hand" aria-hidden="true">curiosity &uarr;</span>
+    <div class="axis-x" aria-hidden="true">
+      <span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span>
+      <em class="hand">years at FAST-NUCES &rarr;</em>
     </div>
+
+    <h1 class="hero-name" id="heroName"><span>Shahid</span> <span>Ullah</span></h1>
+
+    <p class="note note-hover hand" aria-hidden="true">
+      <span id="hintText">hover my name, the points scatter!</span>
+      <svg viewBox="0 0 80 60"><path d="M6 6 C 30 10, 50 22, 66 50" /><path d="M54 46 L66 50 L68 37"/></svg>
+    </p>
+
+    <div class="cluster-legend hand" id="legend" aria-live="polite"></div>
   </div>
-  <div class="legend" id="legend" aria-hidden="true">
-    <span><i style="background:var(--c1)"></i>Machine learning</span>
-    <span><i style="background:var(--c2)"></i>NLP</span>
-    <span><i style="background:var(--c3)"></i>Data &amp; analytics</span>
+
+  <div class="hero-bottom">
+    <div class="hero-intro">
+      <p class="hero-role">Data Science graduate, FAST-NUCES Islamabad</p>
+      <p class="hero-line">I build machine learning models, NLP systems and data pipelines, and I've spent three years teaching other students how to do it.</p>
+      <div class="hero-actions">
+        <button class="btn btn-yellow" id="clusterBtn" aria-pressed="false">Run k-means on my name</button>
+        <a class="btn" href="#work">See my work</a>
+      </div>
+    </div>
+    <a class="sticker" href="#background" aria-label="Dean's List, 7th and 8th semesters. Go to background.">
+      <span class="sticker-top">Dean's List</span>
+      <span class="sticker-big">×2</span>
+      <span class="sticker-sm">7th &amp; 8th semester</span>
+    </a>
   </div>
-  <p class="hero-hint" aria-hidden="true">Move your cursor through my name</p>
 </section>
 
-<!-- PROFILE -->
-<section class="profile wrap" id="about">
-  <div class="profile-text">
-    <h2 class="h-section">Hello, I'm Shahid.</h2>
-    <p class="lead">I studied Data Science at FAST-NUCES (2022–2026) and worked across Artificial Intelligence, Machine Learning, Deep Learning, NLP and Data Analytics through semester and final-year projects.</p>
-    <p>Alongside my degree I ran labs as a Lab Demonstrator and Teaching Assistant for six courses, taught Computer Science at two Rawalpindi schools, and led the front desk of the university's Admissions Office. I made the Dean's List in my 7th and 8th semesters.</p>
+<!-- ================= ABOUT ================= -->
+<section class="about wrap" id="about">
+  <div class="about-text">
+    <h2 class="h2">Hi, I'm Shahid.<svg class="scribble" viewBox="0 0 300 20" aria-hidden="true" preserveAspectRatio="none"><path d="M4 14 C 60 4, 120 18, 180 8 S 270 6, 296 12"/></svg></h2>
+    <p class="lead">I studied Data Science at FAST-NUCES from 2022 to 2026 and worked across AI, machine learning, deep learning, NLP and data analytics, mostly by building things for semester and final-year projects.</p>
+    <p>While studying, I ran labs as a Lab Demonstrator and TA for six courses, taught Computer Science at two schools in Rawalpindi, and led the front desk of the university's Admissions Office. Teaching the material is how I learned it properly.</p>
+    <p class="margin-note hand" aria-hidden="true">Based in Rawalpindi, Pakistan</p>
   </div>
-  <dl class="facts">
-    <div><dt>98.25%</dt><dd>test accuracy on legal clause similarity with an attention BiLSTM</dd></div>
-    <div><dt>6</dt><dd>university labs and courses I've taught or assisted</dd></div>
-    <div><dt>2×</dt><dd>Dean's List, 7th and 8th semesters</dd></div>
-    <div><dt>5</dt><dd>end-to-end projects, from a data warehouse to an AI interviewer</dd></div>
-  </dl>
+  <ul class="notes" aria-label="Quick facts">
+    <li class="sticky s-yellow"><b>98.25%</b><span>test accuracy on legal clause similarity, attention BiLSTM</span></li>
+    <li class="sticky s-blue"><b>6</b><span>university labs and courses I've taught or assisted</span></li>
+    <li class="sticky s-pink"><b>3 yrs</b><span>teaching alongside my degree, every semester since Fall 2023</span></li>
+    <li class="sticky s-white"><b>5</b><span>end-to-end projects, from a data warehouse to an AI interviewer</span></li>
+  </ul>
 </section>
 
-<!-- WORK -->
+<!-- ================= WORK ================= -->
 <section class="work" id="work">
   <div class="wrap">
-    <h2 class="h-section">Selected work</h2>
-    <p class="section-intro">Pick a project. Each panel shows how it works, not just what it is.</p>
-  </div>
+    <h2 class="h2">Things I've built</h2>
+    <p class="intro">Every project here can be played with. Open a folder.</p>
 
-  <div class="work-grid wrap">
-    <div class="tabs" role="tablist" aria-label="Projects" aria-orientation="vertical">
-      <button role="tab" id="tab-fyp" aria-controls="panel-fyp" aria-selected="true">
-        <span class="tab-kind">Final year project</span>
-        <span class="tab-name">AI-powered TA &amp; LD recruitment</span>
-      </button>
-      <button role="tab" id="tab-dw" aria-controls="panel-dw" aria-selected="false" tabindex="-1">
-        <span class="tab-kind">Data engineering</span>
-        <span class="tab-name">Near real-time data warehouse</span>
-      </button>
-      <button role="tab" id="tab-legal" aria-controls="panel-legal" aria-selected="false" tabindex="-1">
-        <span class="tab-kind">NLP · Deep learning</span>
-        <span class="tab-name">Legal clause similarity</span>
-      </button>
-      <button role="tab" id="tab-face" aria-controls="panel-face" aria-selected="false" tabindex="-1">
-        <span class="tab-kind">Computer vision</span>
-        <span class="tab-name">Facial affect recognition</span>
-      </button>
-      <button role="tab" id="tab-hr" aria-controls="panel-hr" aria-selected="false" tabindex="-1">
-        <span class="tab-kind">Analytics · Tableau</span>
-        <span class="tab-name">HR analytics dashboard</span>
-      </button>
+    <div class="folders" role="tablist" aria-label="Projects">
+      <button role="tab" id="tab-fyp" aria-controls="panel-fyp" aria-selected="true" style="--tab:var(--yellow)"><small>Final year project</small>AI recruitment system</button>
+      <button role="tab" id="tab-hr" aria-controls="panel-hr" aria-selected="false" tabindex="-1" style="--tab:var(--orange)"><small>Tableau</small>HR dashboard</button>
+      <button role="tab" id="tab-legal" aria-controls="panel-legal" aria-selected="false" tabindex="-1" style="--tab:var(--berry)"><small>NLP</small>Legal clause similarity</button>
+      <button role="tab" id="tab-face" aria-controls="panel-face" aria-selected="false" tabindex="-1" style="--tab:var(--blue)"><small>Computer vision</small>Facial affect</button>
+      <button role="tab" id="tab-dw" aria-controls="panel-dw" aria-selected="false" tabindex="-1" style="--tab:var(--mint)"><small>Data engineering</small>Real-time warehouse</button>
     </div>
 
-    <div class="panels">
+    <div class="sheets">
 
       <!-- FYP -->
-      <article class="panel" role="tabpanel" id="panel-fyp" aria-labelledby="tab-fyp">
-        <div class="panel-head">
-          <h3>AI-powered TA &amp; LD recruitment system</h3>
-          <a class="repo" href="https://github.com/Shahid-Khan2019/AI-Powered-TA-LD-Recruitment-System" target="_blank" rel="noopener">View code on GitHub</a>
-        </div>
-        <p>A web application where students build academic profiles from their transcripts and apply for Teaching Assistant and Lab Demonstrator positions. Candidates are shortlisted automatically against academic criteria, then interviewed by an AI that scores their answers, confidence and emotion to support the final decision.</p>
-        <ol class="flow" id="fypFlow">
-          <li><b>Transcript</b><span>Student uploads academic record</span></li>
-          <li><b>Profile</b><span>Grades parsed into an academic profile</span></li>
-          <li><b>Shortlist</b><span>Auto-filtered on predefined criteria</span></li>
-          <li><b>AI interview</b><span>Answers, confidence and emotion analysed</span></li>
-          <li><b>Score</b><span>Interview score for the selection panel</span></li>
+      <article class="sheet" role="tabpanel" id="panel-fyp" aria-labelledby="tab-fyp">
+        <header class="sheet-head">
+          <div>
+            <h3>AI-powered TA &amp; LD recruitment system</h3>
+            <p class="sheet-sub">Final year project, FAST-NUCES. Supervised by Mr. Muhammad Sohail Abbas.</p>
+          </div>
+          <a class="btn btn-sm" href="https://github.com/Shahid-Khan2019/AI-Powered-TA-LD-Recruitment-System" target="_blank" rel="noopener">Open on GitHub</a>
+        </header>
+        <p class="sheet-desc">A web app where students build academic profiles from their transcripts and apply for Teaching Assistant and Lab Demonstrator jobs. It shortlists candidates against academic criteria automatically, then an AI interviewer scores their answers, confidence and emotion to support the final pick.</p>
+
+        <ol class="pipeline" id="fypFlow" aria-label="How the system works">
+          <li><button type="button"><b>Transcript</b><span>Student uploads their academic record</span></button></li>
+          <li><button type="button"><b>Profile</b><span>Grades parsed into an academic profile</span></button></li>
+          <li><button type="button"><b>Shortlist</b><span>Filtered automatically on predefined criteria</span></button></li>
+          <li><button type="button"><b>AI interview</b><span>Answers, confidence and emotion analysed</span></button></li>
+          <li><button type="button"><b>Score</b><span>Interview score goes to the selection panel</span></button></li>
         </ol>
-        <div class="interview" aria-label="Illustration of how the AI interview signals combine">
-          <p class="viz-note">Illustration: the three interview signals feeding one score. Drag the sliders.</p>
-          <label>Answer quality <input type="range" min="0" max="100" value="78" data-w="0.5"><output>78</output></label>
-          <label>Confidence <input type="range" min="0" max="100" value="64" data-w="0.3"><output>64</output></label>
-          <label>Emotional composure <input type="range" min="0" max="100" value="70" data-w="0.2"><output>70</output></label>
-          <div class="score"><span>Interview score</span><strong id="ivScore">73</strong></div>
-        </div>
-        <ul class="tags"><li>Web application</li><li>Automated shortlisting</li><li>Emotion analysis</li><li>AI interviewing</li></ul>
-      </article>
 
-      <!-- DW -->
-      <article class="panel" role="tabpanel" id="panel-dw" aria-labelledby="tab-dw" hidden>
-        <div class="panel-head">
-          <h3>Near real-time data warehouse for METRO</h3>
-          <a class="repo" href="https://github.com/Shahid-Khan2019/metro-dw-meshjoin-data-warehouse" target="_blank" rel="noopener">View code on GitHub</a>
-        </div>
-        <p>A star-schema data warehouse for METRO sales data, fed by a near real-time ETL pipeline that I implemented in Java with the Mesh Join algorithm. OLAP queries on top reveal sales trends, product performance and business insights.</p>
-        <svg class="dw-viz" viewBox="0 0 640 260" role="img" aria-labelledby="dwTitle">
-          <title id="dwTitle">Transactions stream into a Mesh Join, which pairs them with master data partitions from disk and loads the joined rows into a star schema.</title>
-          <defs>
-            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
-          </defs>
-          <g class="dw-box"><rect x="10" y="90" width="120" height="80" rx="10"/><text x="70" y="124">Sales stream</text><text x="70" y="144" class="small">transactions</text></g>
-          <g class="dw-box"><rect x="10" y="200" width="120" height="50" rx="10"/><text x="70" y="230" class="small">master data (disk)</text></g>
-          <g id="dwPackets"></g>
-          <g class="dw-box hot"><rect x="200" y="70" width="170" height="120" rx="14"/><text x="285" y="104">Mesh Join</text><text x="285" y="128" class="small">hash table + queue</text><text x="285" y="148" class="small">disk buffer cycles</text><text x="285" y="168" class="small">through partitions</text></g>
-          <path d="M130 130 H196" class="dw-line" marker-end="url(#arr)"/>
-          <path d="M130 225 C170 225 180 190 230 190" class="dw-line" marker-end="url(#arr)"/>
-          <path d="M370 130 H420" class="dw-line" marker-end="url(#arr)"/>
-          <g class="dw-star">
-            <rect x="460" y="105" width="90" height="50" rx="8" class="fact"/><text x="505" y="135">Sales fact</text>
-            <line x1="505" y1="105" x2="505" y2="60"/><rect x="460" y="30" width="90" height="30" rx="6"/><text x="505" y="50" class="small">Product</text>
-            <line x1="505" y1="155" x2="505" y2="200"/><rect x="460" y="200" width="90" height="30" rx="6"/><text x="505" y="220" class="small">Date</text>
-            <line x1="460" y1="130" x2="440" y2="130"/>
-            <line x1="550" y1="130" x2="570" y2="130"/><rect x="570" y="115" width="62" height="30" rx="6"/><text x="601" y="135" class="small">Store</text>
-            <line x1="550" y1="110" x2="575" y2="75"/><rect x="560" y="48" width="72" height="30" rx="6"/><text x="596" y="68" class="small">Customer</text>
-            <line x1="550" y1="150" x2="575" y2="185"/><rect x="560" y="180" width="72" height="30" rx="6"/><text x="596" y="200" class="small">Supplier</text>
-          </g>
-        </svg>
-        <ul class="tags"><li>Java</li><li>MySQL</li><li>ETL</li><li>Mesh Join</li><li>Star schema</li><li>OLAP</li></ul>
-      </article>
-
-      <!-- LEGAL -->
-      <article class="panel" role="tabpanel" id="panel-legal" aria-labelledby="tab-legal" hidden>
-        <div class="panel-head">
-          <h3>Legal clause similarity</h3>
-          <a class="repo" href="https://github.com/Shahid-Khan2019/Legal-Clause-Similarity-Assignment" target="_blank" rel="noopener">View code on GitHub</a>
-        </div>
-        <p>A deep learning system that tells whether two legal clauses mean the same thing. I implemented and compared a BiLSTM and an attention-based BiLSTM in PyTorch; the attention model reached <strong class="hl">98.25% test accuracy</strong>.</p>
-        <div class="attn">
-          <p class="viz-note">Illustration of attention: hover a word in clause A to see which words in clause B it attends to.</p>
-          <div class="clause" id="clauseA" aria-label="Clause A"></div>
-          <div class="clause" id="clauseB" aria-label="Clause B"></div>
-          <div class="acc">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring" id="accRing"/></svg>
-            <div><strong id="accNum">0.00%</strong><span>attention BiLSTM, test set</span></div>
-          </div>
-        </div>
-        <ul class="tags"><li>PyTorch</li><li>BiLSTM</li><li>Attention</li><li>Semantic similarity</li><li>NLP</li></ul>
-      </article>
-
-      <!-- FACE -->
-      <article class="panel" role="tabpanel" id="panel-face" aria-labelledby="tab-face" hidden>
-        <div class="panel-head">
-          <h3>Facial affect recognition with CNN baselines</h3>
-          <a class="repo" href="https://github.com/Shahid-Khan2019/acial-affect-recognition-cnn" target="_blank" rel="noopener">View code on GitHub</a>
-        </div>
-        <p>Classifies facial expressions and predicts valence and arousal using ResNet50 and EfficientNet-B0 with transfer learning, comparing both models on classification and regression metrics.</p>
-        <div class="va">
-          <svg viewBox="-10 -14 320 328" id="vaPlane" role="img" aria-labelledby="vaTitle">
-            <title id="vaTitle">The valence and arousal plane. Move across it to see how positions map to expressions.</title>
-            <circle cx="150" cy="150" r="130" class="va-ring"/>
-            <circle cx="150" cy="150" r="65" class="va-ring faint"/>
-            <line x1="20" y1="150" x2="280" y2="150" class="va-axis"/>
-            <line x1="150" y1="20" x2="150" y2="280" class="va-axis"/>
-            <text x="282" y="166" class="va-lab" text-anchor="end">positive</text>
-            <text x="18" y="166" class="va-lab">negative</text>
-            <text x="150" y="8" class="va-lab" text-anchor="middle">high arousal</text>
-            <text x="150" y="304" class="va-lab" text-anchor="middle">low arousal</text>
-            <g id="vaEmos"></g>
-            <circle id="vaDot" cx="210" cy="95" r="9"/>
-          </svg>
-          <div class="va-read" aria-live="polite">
-            <p class="viz-note">Move across the plane</p>
-            <div class="va-emo" id="vaEmo">Happy</div>
-            <div class="va-bars">
-              <span>Valence</span><div class="bar"><i id="vaV"></i></div><output id="vaVo">0.46</output>
-              <span>Arousal</span><div class="bar"><i id="vaA"></i></div><output id="vaAo">0.42</output>
+        <div class="interview">
+          <p class="hand note-inline">try it: drag the sliders and watch the decision change</p>
+          <div class="iv-grid">
+            <div class="iv-sliders">
+              <label><span>Answer quality</span><input type="range" min="0" max="100" value="78" data-w="0.5"><output>78</output></label>
+              <label><span>Confidence</span><input type="range" min="0" max="100" value="64" data-w="0.3"><output>64</output></label>
+              <label><span>Emotional composure</span><input type="range" min="0" max="100" value="70" data-w="0.2"><output>70</output></label>
             </div>
-            <div class="models"><span>ResNet50</span><span>EfficientNet-B0</span></div>
+            <div class="iv-result">
+              <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 64 A50 50 0 0 1 110 64" class="g-bg"/><path d="M10 64 A50 50 0 0 1 110 64" class="g-fg" id="ivArc"/></svg>
+              <strong id="ivScore">73</strong>
+              <span class="stamp" id="ivStamp">Shortlisted</span>
+            </div>
           </div>
+          <p class="fine">Illustration of how three interview signals combine into one score. Weights here are for demonstration.</p>
         </div>
-        <ul class="tags"><li>Transfer learning</li><li>ResNet50</li><li>EfficientNet-B0</li><li>Classification + regression</li></ul>
+        <ul class="labels"><li>Web app</li><li>Automated shortlisting</li><li>Emotion analysis</li><li>AI interviewing</li></ul>
       </article>
 
       <!-- HR -->
-      <article class="panel" role="tabpanel" id="panel-hr" aria-labelledby="tab-hr" hidden>
-        <div class="panel-head">
-          <h3>Awesome Chocolates: HR analytics dashboard</h3>
-          <a class="repo" href="https://lnkd.in/p/d9bqthAh" target="_blank" rel="noopener">See the dashboard post</a>
+      <article class="sheet" role="tabpanel" id="panel-hr" aria-labelledby="tab-hr" hidden>
+        <header class="sheet-head">
+          <div>
+            <h3>Awesome Chocolates HR dashboard</h3>
+            <p class="sheet-sub">Tableau. 161 employees, one screen.</p>
+          </div>
+          <a class="btn btn-sm" href="https://lnkd.in/p/d9bqthAh" target="_blank" rel="noopener">See the LinkedIn post</a>
+        </header>
+        <p class="sheet-desc">I designed this interactive Tableau dashboard to answer the questions an HR team actually asks: who works here, who earns the most, how the team grew, and who's sitting on unused leave. Below, I've rebuilt three of its charts from the same data so you can explore them here.</p>
+
+        <div class="hr-layout">
+          <button class="shot" id="openShot" type="button" aria-label="Open the full dashboard screenshot">
+            <img src="images/hr-dashboard.jpg" alt="The Awesome Chocolates HR dashboard in Tableau, with charts for job titles, gender split, age, top salaries, staff growth, salary by education and leave balances." width="890" height="495" loading="lazy">
+            <span class="hand shot-cap">the original dashboard (click to enlarge)</span>
+          </button>
+
+          <ul class="insights" aria-label="What the dashboard found">
+            <li><b>Females 88, males 73.</b> Women make up 55% of staff.</li>
+            <li><b>Most staff are 30 to 40.</b> The 30–35 age group alone is 51.76% of the company.</li>
+            <li><b>A master's degree pays.</b> Master's holders have the highest salary range.</li>
+            <li><b>Sales &amp; marketing hold the most leave.</b> A flag for workload planning.</li>
+          </ul>
         </div>
-        <p>An interactive Tableau dashboard that analyses workforce demographics, salary trends, employee growth and leave balances, putting the key HR metrics in one place for data-driven decisions.</p>
-        <div class="hr-mock" aria-label="Sketch of the dashboard's four views">
-          <figure><figcaption>Workforce demographics</figcaption>
-            <svg viewBox="0 0 100 60" aria-hidden="true"><circle cx="30" cy="30" r="22" fill="none" stroke="var(--c2)" stroke-width="10" stroke-dasharray="80 140"/><circle cx="30" cy="30" r="22" fill="none" stroke="var(--c1)" stroke-width="10" stroke-dasharray="58 140" stroke-dashoffset="-80"/><rect x="62" y="16" width="30" height="6" rx="3" fill="var(--line)"/><rect x="62" y="28" width="22" height="6" rx="3" fill="var(--line)"/><rect x="62" y="40" width="26" height="6" rx="3" fill="var(--line)"/></svg>
+
+        <div class="hr-charts">
+          <figure class="viz" id="rolesViz">
+            <figcaption>Who works with us? <span>headcount by job title</span></figcaption>
+            <div class="bars" id="rolesBars"></div>
           </figure>
-          <figure><figcaption>Salary trends</figcaption>
-            <svg viewBox="0 0 100 60" aria-hidden="true"><polyline points="4,50 20,42 36,44 52,30 68,26 84,16 96,12" fill="none" stroke="var(--c3)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="draw"/></svg>
-          </figure>
-          <figure><figcaption>Employee growth</figcaption>
-            <svg viewBox="0 0 100 60" aria-hidden="true"><g fill="var(--c2)"><rect x="8" y="40" width="12" height="16" rx="2" class="grow"/><rect x="26" y="32" width="12" height="24" rx="2" class="grow"/><rect x="44" y="26" width="12" height="30" rx="2" class="grow"/><rect x="62" y="18" width="12" height="38" rx="2" class="grow"/><rect x="80" y="8" width="12" height="48" rx="2" class="grow"/></g></svg>
-          </figure>
-          <figure><figcaption>Leave balances</figcaption>
-            <svg viewBox="0 0 100 60" aria-hidden="true"><g fill="var(--c1)"><rect x="6" y="8" width="70" height="8" rx="4" class="grow-x"/><rect x="6" y="22" width="52" height="8" rx="4" class="grow-x"/><rect x="6" y="36" width="84" height="8" rx="4" class="grow-x"/><rect x="6" y="50" width="38" height="8" rx="4" class="grow-x"/></g></svg>
-          </figure>
+          <div class="viz-col">
+            <figure class="viz">
+              <figcaption>Gender split <span>161 staff</span></figcaption>
+              <div class="split" id="genderSplit"></div>
+              <div class="legend-row"><span class="lg lg-f">Female</span><span class="lg lg-m">Male</span></div>
+            </figure>
+            <figure class="viz">
+              <figcaption>How we grew <span>cumulative staff by year joined</span></figcaption>
+              <div class="line-wrap" id="growth"></div>
+              <div class="legend-row"><span class="lg lg-f">Female</span><span class="lg lg-m">Male</span></div>
+            </figure>
+          </div>
         </div>
-        <ul class="tags"><li>Tableau</li><li>Dashboard design</li><li>HR metrics</li></ul>
+        <details class="numbers">
+          <summary>Show these numbers as a table</summary>
+          <div class="num-tables" id="numTables"></div>
+        </details>
+        <ul class="labels"><li>Tableau</li><li>Dashboard design</li><li>HR analytics</li><li>Data storytelling</li></ul>
       </article>
 
+      <!-- LEGAL -->
+      <article class="sheet" role="tabpanel" id="panel-legal" aria-labelledby="tab-legal" hidden>
+        <header class="sheet-head">
+          <div>
+            <h3>Legal clause similarity</h3>
+            <p class="sheet-sub">Deep learning, NLP, PyTorch</p>
+          </div>
+          <a class="btn btn-sm" href="https://github.com/Shahid-Khan2019/Legal-Clause-Similarity-Assignment" target="_blank" rel="noopener">Open on GitHub</a>
+        </header>
+        <p class="sheet-desc">Contracts say the same thing in a hundred ways. This system decides whether two legal clauses mean the same thing. I built and compared a BiLSTM and an attention-based BiLSTM in PyTorch, and the attention model scored 98.25% on the test set.</p>
+
+        <div class="legal-grid">
+          <div class="attn">
+            <p class="hand note-inline">hover (or tap) a word in clause A to see what the model "looks at" in clause B</p>
+            <div class="clause" id="clauseA" data-label="Clause A"></div>
+            <svg class="attn-lines" id="attnLines" aria-hidden="true"></svg>
+            <div class="clause" id="clauseB" data-label="Clause B"></div>
+            <p class="fine">Illustration of how attention aligns words. The example clauses are written for this demo.</p>
+          </div>
+          <div class="acc-card">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring" id="accRing"/></svg>
+            <strong id="accNum">98.25%</strong>
+            <span>test accuracy, attention BiLSTM</span>
+            <span class="hand acc-note">the attention layer made the difference</span>
+          </div>
+        </div>
+        <ul class="labels"><li>PyTorch</li><li>BiLSTM</li><li>Attention</li><li>Semantic similarity</li></ul>
+      </article>
+
+      <!-- FACE -->
+      <article class="sheet" role="tabpanel" id="panel-face" aria-labelledby="tab-face" hidden>
+        <header class="sheet-head">
+          <div>
+            <h3>Facial affect recognition with CNN baselines</h3>
+            <p class="sheet-sub">Computer vision, transfer learning</p>
+          </div>
+          <a class="btn btn-sm" href="https://github.com/Shahid-Khan2019/acial-affect-recognition-cnn" target="_blank" rel="noopener">Open on GitHub</a>
+        </header>
+        <p class="sheet-desc">Classifies facial expressions and predicts valence (how positive) and arousal (how intense) with ResNet50 and EfficientNet-B0, using transfer learning. I compared both models on classification and regression metrics.</p>
+
+        <div class="face-grid">
+          <div class="va-wrap">
+            <svg viewBox="-14 -16 328 332" id="vaPlane" role="img" aria-labelledby="vaTitle" tabindex="0">
+              <title id="vaTitle">Valence and arousal plane. Move across it, or use the arrow keys, to change the expression.</title>
+              <circle cx="150" cy="150" r="130" class="va-ring"/>
+              <circle cx="150" cy="150" r="65" class="va-ring faint"/>
+              <line x1="20" y1="150" x2="280" y2="150" class="va-axis"/>
+              <line x1="150" y1="20" x2="150" y2="280" class="va-axis"/>
+              <text x="274" y="166" class="va-lab" text-anchor="end">positive</text>
+              <text x="26" y="166" class="va-lab">negative</text>
+              <text x="150" y="6" class="va-lab" text-anchor="middle">intense</text>
+              <text x="150" y="306" class="va-lab" text-anchor="middle">calm</text>
+              <g id="vaEmos"></g>
+              <circle id="vaDot" cx="210" cy="95" r="10"/>
+            </svg>
+          </div>
+          <div class="face-read" aria-live="polite">
+            <svg class="face" viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="100" r="86" class="face-head"/>
+              <path id="browL" class="face-line"/><path id="browR" class="face-line"/>
+              <ellipse id="eyeL" cx="72" cy="88" rx="9" ry="9" class="face-eye"/>
+              <ellipse id="eyeR" cx="128" cy="88" rx="9" ry="9" class="face-eye"/>
+              <path id="mouth" class="face-line"/>
+            </svg>
+            <div>
+              <div class="va-emo" id="vaEmo">Happy</div>
+              <div class="va-nums"><span>valence <output id="vaVo">0.46</output></span><span>arousal <output id="vaAo">0.42</output></span></div>
+              <div class="models"><span>ResNet50</span><span>EfficientNet-B0</span></div>
+            </div>
+          </div>
+        </div>
+        <ul class="labels"><li>Transfer learning</li><li>ResNet50</li><li>EfficientNet-B0</li><li>Classification + regression</li></ul>
+      </article>
+
+      <!-- DW -->
+      <article class="sheet" role="tabpanel" id="panel-dw" aria-labelledby="tab-dw" hidden>
+        <header class="sheet-head">
+          <div>
+            <h3>Near real-time data warehouse for METRO</h3>
+            <p class="sheet-sub">Java, MySQL, ETL, OLAP</p>
+          </div>
+          <a class="btn btn-sm" href="https://github.com/Shahid-Khan2019/metro-dw-meshjoin-data-warehouse" target="_blank" rel="noopener">Open on GitHub</a>
+        </header>
+        <p class="sheet-desc">A star-schema warehouse for METRO's sales data, fed by a near real-time ETL pipeline I wrote in Java using the Mesh Join algorithm. OLAP queries on top surface sales trends, product performance and business insights.</p>
+
+        <p class="hand note-inline">click any box to see what it does</p>
+        <svg class="dw-viz" viewBox="0 0 640 260" role="group" aria-label="Pipeline diagram. Each box is a button.">
+          <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6880"/></marker></defs>
+          <path d="M130 130 H196" class="dw-line" marker-end="url(#arr)"/>
+          <path d="M130 225 C170 225 180 190 230 190" class="dw-line" marker-end="url(#arr)"/>
+          <path d="M370 130 H452" class="dw-line" marker-end="url(#arr)"/>
+          <g id="dwPackets"></g>
+          <g class="dw-node" tabindex="0" role="button" data-info="Customer transactions arrive one by one as a continuous stream, like checkout events in a store."><rect x="10" y="90" width="120" height="80" rx="10"/><text x="70" y="124">Sales stream</text><text x="70" y="144" class="small">transactions</text></g>
+          <g class="dw-node" tabindex="0" role="button" data-info="Product and customer master data lives on disk. It's too big to keep in memory, so it's read in partitions."><rect x="10" y="200" width="120" height="50" rx="10"/><text x="70" y="230" class="small">master data (disk)</text></g>
+          <g class="dw-node hot" tabindex="0" role="button" data-info="Mesh Join keeps recent transactions in a hash table and queue, cycles a disk buffer through the master data partitions, and joins each transaction as its partition comes past. That's how the warehouse stays near real-time."><rect x="200" y="70" width="170" height="120" rx="14"/><text x="285" y="104">Mesh Join</text><text x="285" y="128" class="small">hash table + queue</text><text x="285" y="148" class="small">disk buffer cycles</text><text x="285" y="168" class="small">through partitions</text></g>
+          <g class="dw-node fact" tabindex="0" role="button" data-info="The enriched rows land in a star schema: one sales fact table surrounded by Product, Customer, Store, Supplier and Date dimensions, ready for OLAP queries."><rect x="456" y="105" width="96" height="50" rx="8"/><text x="504" y="135">Sales fact</text></g>
+          <g class="dw-dims">
+            <line x1="504" y1="105" x2="504" y2="60"/><rect x="460" y="30" width="88" height="30" rx="6"/><text x="504" y="50" class="small">Product</text>
+            <line x1="504" y1="155" x2="504" y2="200"/><rect x="460" y="200" width="88" height="30" rx="6"/><text x="504" y="220" class="small">Date</text>
+            <line x1="552" y1="130" x2="570" y2="130"/><rect x="570" y="115" width="62" height="30" rx="6"/><text x="601" y="135" class="small">Store</text>
+            <line x1="552" y1="112" x2="575" y2="78"/><rect x="560" y="48" width="72" height="30" rx="6"/><text x="596" y="68" class="small">Customer</text>
+            <line x1="552" y1="148" x2="575" y2="182"/><rect x="560" y="180" width="72" height="30" rx="6"/><text x="596" y="200" class="small">Supplier</text>
+          </g>
+        </svg>
+        <p class="dw-info" id="dwInfo" aria-live="polite">Mesh Join keeps recent transactions in a hash table and queue, cycles a disk buffer through the master data partitions, and joins each transaction as its partition comes past. That's how the warehouse stays near real-time.</p>
+        <ul class="labels"><li>Java</li><li>MySQL</li><li>ETL</li><li>Mesh Join</li><li>Star schema</li><li>OLAP</li></ul>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- TEACHING -->
+<!-- ================= TEACHING ================= -->
 <section class="teaching" id="teaching">
   <div class="wrap">
-    <h2 class="h-section">Three years at the front of the lab</h2>
-    <p class="section-intro">While studying, I taught a new lab almost every semester. Scroll sideways or use the arrow keys.</p>
+    <h2 class="h2">Three years at the front of the lab</h2>
+    <p class="intro">I took on a new lab almost every semester. Drag the line sideways, or use the arrow keys.</p>
   </div>
-  <div class="timeline-wrap">
-    <ol class="timeline" tabindex="0" aria-label="Teaching and leadership timeline">
-      <li class="t-admin"><time>Summer 2023</time><h3>Front Desk Coordinator</h3><p>FAST-NUCES Admissions Office. Coordinated admissions activities and handled student queries, full-time.</p></li>
-      <li class="t-lab"><time>Fall 2023</time><h3>Object Oriented Programming Lab</h3><p>Lab Demonstrator, FAST-NUCES. 3 hours a week.</p></li>
-      <li class="t-lab"><time>Spring 2024</time><h3>Programming Fundamentals Lab</h3><p>Lab Demonstrator, FAST-NUCES.</p></li>
-      <li class="t-admin"><time>Summer 2024</time><h3>Head of Front Desk</h3><p>Admissions Office. Led the front desk team and supervised daily operations.</p></li>
-      <li class="t-lab"><time>Fall 2024 – Spring 2025</time><h3>Database Systems Lab</h3><p>Lab Demonstrator for two consecutive semesters.</p></li>
-      <li class="t-school"><time>2025 – 2026</time><h3>Computer Science teacher</h3><p>Part-time. SSC-I &amp; II at Quaid-e-Azam School (mornings) and SSC/HSSC at Zawiya Academy (evenings), Rawalpindi.</p></li>
-      <li class="t-lab"><time>Fall 2025</time><h3>Data Warehousing Lab</h3><p>Lab Demonstrator, FAST-NUCES.</p></li>
-      <li class="t-lab"><time>Spring 2026</time><h3>Artificial Intelligence Lab</h3><p>Lab Demonstrator, FAST-NUCES.</p></li>
-      <li class="t-lab"><time>Spring 2026</time><h3>TA, COAL</h3><p>Teaching Assistant for Computer Organization &amp; Assembly Language. Evaluated 3+ quizzes, 3+ assignments and student projects.</p></li>
+  <div class="line-scroll" tabindex="0" aria-label="Teaching and leadership timeline">
+    <svg class="string" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 40"><path d="M0 10 Q 500 40 1000 10"/></svg>
+    <ol class="cards">
+      <li class="c-admin"><time>Summer 2023</time><h3>Front Desk Coordinator</h3><p>FAST-NUCES Admissions Office, full-time. Coordinated admissions and answered student queries.</p></li>
+      <li class="c-lab"><time>Fall 2023</time><h3>Object Oriented Programming Lab</h3><p>Lab Demonstrator, 3 hours a week.</p></li>
+      <li class="c-lab"><time>Spring 2024</time><h3>Programming Fundamentals Lab</h3><p>Lab Demonstrator.</p></li>
+      <li class="c-admin"><time>Summer 2024</time><h3>Head of Front Desk</h3><p>Promoted. Led the admissions front desk team and supervised daily operations.</p></li>
+      <li class="c-lab"><time>Fall 2024 – Spring 2025</time><h3>Database Systems Lab</h3><p>Lab Demonstrator for two semesters in a row.</p></li>
+      <li class="c-school"><time>2025 – 2026</time><h3>Computer Science teacher</h3><p>Part-time. SSC-I &amp; II at Quaid-e-Azam School in the mornings, SSC and HSSC at Zawiya Academy in the evenings.</p></li>
+      <li class="c-lab"><time>Fall 2025</time><h3>Data Warehousing Lab</h3><p>Lab Demonstrator.</p></li>
+      <li class="c-lab"><time>Spring 2026</time><h3>Artificial Intelligence Lab</h3><p>Lab Demonstrator.</p></li>
+      <li class="c-lab"><time>Spring 2026</time><h3>TA, COAL</h3><p>Computer Organization &amp; Assembly Language. Graded 3+ quizzes, 3+ assignments and student projects.</p></li>
     </ol>
   </div>
-  <div class="wrap t-key" aria-hidden="true">
-    <span class="k-lab">University lab</span><span class="k-school">School teaching</span><span class="k-admin">Leadership</span>
+  <div class="wrap tl-key" aria-hidden="true"><span class="k-lab">University lab</span><span class="k-school">School teaching</span><span class="k-admin">Leadership</span></div>
+</section>
+
+<!-- ================= TOOLKIT ================= -->
+<section class="toolkit wrap" id="toolkit">
+  <h2 class="h2">Toolkit</h2>
+  <p class="intro">Press a key to see which projects used it.</p>
+  <div class="keyboard">
+    <div class="krow"><span class="krow-label">Python for ML</span>
+      <button class="key" data-p="legal face fyp">PyTorch</button><button class="key" data-p="face fyp">TensorFlow</button><button class="key" data-p="face">Keras</button><button class="key" data-p="fyp">Scikit-learn</button><button class="key" data-p="fyp legal">Pandas</button><button class="key" data-p="face legal">NumPy</button><button class="key" data-p="legal">NLTK</button><button class="key" data-p="face legal">Matplotlib</button>
+    </div>
+    <div class="krow"><span class="krow-label">Data &amp; BI</span>
+      <button class="key" data-p="dw fyp">MySQL</button><button class="key" data-p="dw">Database design</button><button class="key" data-p="dw">ETL &amp; OLAP</button><button class="key key-wide" data-p="hr">Tableau</button><button class="key" data-p="">Power BI</button>
+    </div>
+    <div class="krow"><span class="krow-label">Code &amp; web</span>
+      <button class="key" data-p="">C++ (OOP, STL, DSA)</button><button class="key" data-p="dw">Java</button><button class="key" data-p="fyp">HTML</button><button class="key" data-p="fyp">CSS</button>
+    </div>
+    <div class="krow"><span class="krow-label">People</span>
+      <button class="key" data-p="" data-note="Ran the admissions front desk team">Leadership</button><button class="key" data-p="" data-note="Six university labs and two schools">Teaching</button><button class="key" data-p="" data-note="Explaining code in labs every week">Communication</button>
+    </div>
+  </div>
+  <div class="used" aria-live="polite">
+    <span class="used-label" id="usedLabel">Used in:</span>
+    <span data-k="fyp">Recruitment system</span><span data-k="hr">HR dashboard</span><span data-k="legal">Legal similarity</span><span data-k="face">Facial affect</span><span data-k="dw">Data warehouse</span>
   </div>
 </section>
 
-<!-- SKILLS -->
-<section class="skills wrap" id="skills">
-  <h2 class="h-section">Toolkit</h2>
-  <p class="section-intro">Hover a tool to see which projects used it.</p>
-  <div class="skill-board">
-    <div class="skill-group">
-      <h3>Python for ML &amp; data</h3>
-      <ul>
-        <li data-p="legal face fyp">PyTorch</li><li data-p="face fyp">TensorFlow</li><li data-p="face">Keras</li>
-        <li data-p="fyp">Scikit-learn</li><li data-p="fyp legal">Pandas</li><li data-p="face legal">NumPy</li>
-        <li data-p="legal">NLTK</li><li data-p="face legal">Matplotlib</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <h3>Data &amp; BI</h3>
-      <ul>
-        <li data-p="dw fyp">MySQL</li><li data-p="dw">Database design</li><li data-p="dw">ETL &amp; OLAP</li>
-        <li data-p="hr">Tableau</li><li data-p="">Power BI</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <h3>Programming &amp; web</h3>
-      <ul>
-        <li data-p="">C++ (OOP, STL, DSA)</li><li data-p="dw">Java</li><li data-p="fyp">HTML</li><li data-p="fyp">CSS</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <h3>People</h3>
-      <ul>
-        <li data-p="">Leadership</li><li data-p="">Communication</li><li data-p="">Interpersonal skills</li><li data-p="">Teaching</li>
-      </ul>
-    </div>
-  </div>
-  <div class="skill-projects" aria-hidden="true">
-    <span data-k="fyp">Recruitment system</span><span data-k="dw">Data warehouse</span><span data-k="legal">Legal similarity</span><span data-k="face">Facial affect</span><span data-k="hr">HR dashboard</span>
-  </div>
-</section>
-
-<!-- BACKGROUND -->
+<!-- ================= BACKGROUND ================= -->
 <section class="background wrap" id="background">
-  <h2 class="h-section">Background</h2>
+  <h2 class="h2">Background</h2>
   <div class="bg-grid">
-    <div>
-      <h3 class="h-sub">Education</h3>
+    <div class="notebook">
+      <h3 class="h3">Education</h3>
       <ol class="edu">
-        <li><time>2022 – 2026</time><h4>BS Data Science</h4><p>FAST-NUCES, Islamabad. CGPA 2.99/4.00, Dean's List in semesters 7 and 8.</p><p class="muted">Data Science, Machine Learning, Deep Learning, Data Analytics, Data Visualization, Data Mining</p></li>
-        <li><time>2020 – 2022</time><h4>HSSC, ICS</h4><p>F.G. Sir Syed College, The Mall, Rawalpindi. Awarded the Fauji Foundation Scholarship for my results.</p></li>
+        <li><time>2022 – 2026</time><h4>BS Data Science</h4><p>FAST-NUCES, Islamabad. CGPA 2.99/4.00. Dean's List in semesters 7 and 8.</p><p class="muted">Data Science, Machine Learning, Deep Learning, Data Analytics, Data Visualization, Data Mining</p></li>
+        <li><time>2020 – 2022</time><h4>HSSC, ICS</h4><p>F.G. Sir Syed College, The Mall, Rawalpindi. Won the Fauji Foundation Scholarship for my results.</p></li>
         <li><time>2018 – 2020</time><h4>SSC, Science</h4><p>Fauji Foundation Model School, Rawalpindi.</p></li>
       </ol>
     </div>
     <div>
-      <h3 class="h-sub">Honours &amp; activities</h3>
-      <ul class="plain">
+      <h3 class="h3">Honours &amp; activities</h3>
+      <ul class="stars">
         <li>Dean's List, FAST-NUCES, 7th &amp; 8th semesters</li>
-        <li>Fauji Foundation Scholarship, based on HSSC performance</li>
+        <li>Fauji Foundation Scholarship for HSSC results</li>
         <li>Volunteer, DataFest 2025, Pak-China Friendship Centre</li>
-        <li>Certified Lab Demonstrator across multiple core CS courses</li>
+        <li>Certified Lab Demonstrator across several core CS courses</li>
         <li>3rd place in badminton, Fauji Foundation campuses (matric level)</li>
       </ul>
-      <a class="btn btn-ghost" href="https://shahid-khan2019.github.io/certificates/" target="_blank" rel="noopener">View my certificates</a>
-
-      <h3 class="h-sub">Off the clock</h3>
+      <a class="btn" href="https://shahid-khan2019.github.io/certificates/" target="_blank" rel="noopener">View my certificates</a>
+      <h3 class="h3">Off the clock</h3>
       <p class="hobbies"><span>Badminton</span><span>Table tennis</span><span>Cricket</span></p>
     </div>
   </div>
 
-  <h3 class="h-sub">References</h3>
+  <h3 class="h3">References</h3>
   <div class="refs">
-    <div><h4>Mr. Muhammad Sohail Abbas</h4><p>Lecturer, Dept. of AI &amp; Data Science, FAST-NUCES. Co-founder, The Neuron Gorge. My FYP supervisor.</p></div>
-    <div><h4>Dr. Qurat Ul Ain</h4><p>Assistant Professor, Dept. of AI &amp; Data Science, FAST-NUCES. Academic instructor.</p></div>
-    <div><h4>Mr. Adeel Shamsi</h4><p>Principal, Quaid-e-Azam School, Rawalpindi. Former teacher.</p></div>
+    <div class="ref"><h4>Mr. Muhammad Sohail Abbas</h4><p>Lecturer, Dept. of AI &amp; Data Science, FAST-NUCES. Co-founder, The Neuron Gorge. My FYP supervisor.</p></div>
+    <div class="ref"><h4>Dr. Qurat Ul Ain</h4><p>Assistant Professor, Dept. of AI &amp; Data Science, FAST-NUCES. Academic instructor.</p></div>
+    <div class="ref"><h4>Mr. Adeel Shamsi</h4><p>Principal, Quaid-e-Azam School, Rawalpindi. My former teacher.</p></div>
   </div>
-  <p class="muted small-note">Reference contact details are available on request.</p>
+  <p class="muted fine">Contact details for references are available on request.</p>
 </section>
 
-<!-- CONTACT -->
+<!-- ================= CONTACT ================= -->
 <section class="contact" id="contact">
-  <div class="wrap contact-inner">
-    <h2 class="contact-title">Let's work together.</h2>
-    <p class="lead">I'm looking for roles in data science, machine learning and analytics. Email is the fastest way to reach me.</p>
+  <div class="wrap">
+    <p class="hand contact-hand">so, what are we building?</p>
+    <h2 class="contact-title">Let's talk.</h2>
+    <p class="contact-lead">I'm open to roles in data science, machine learning and analytics. Email is the fastest way to reach me.</p>
     <button class="email" id="copyEmail" data-email="Shahidullah.contact@gmail.com">
-      <span>Shahidullah.contact@gmail.com</span><em id="copyState">Click to copy</em>
+      <span class="email-addr">Shahidullah.contact@gmail.com</span>
+      <span class="email-state" id="copyState">Click to copy</span>
     </button>
     <ul class="contact-links">
       <li><a href="mailto:Shahidullah.contact@gmail.com">Send an email</a></li>
       <li><a href="tel:+923035972354">+92 303 5972354</a></li>
       <li><a href="https://www.linkedin.com/in/shahid-ullah-b263b42b1/" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href="https://github.com/Shahid-Khan2019" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="Shahid_Ullah_CV.pdf" download>Download my CV (PDF)</a></li>
+      <li><a href="Shahid_Ullah_CV.pdf" download>Download my CV</a></li>
     </ul>
-    <p class="muted">Westridge-III, Rawalpindi, Pakistan</p>
   </div>
 </section>
-
 </main>
 
-<footer class="foot wrap">
-  <p>© <span id="yr">2026</span> Shahid Ullah. Built by hand with HTML, CSS and a little JavaScript.</p>
-  <a href="#top">Back to top</a>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© <span id="yr">2026</span> Shahid Ullah, Westridge-III, Rawalpindi</p>
+    <a href="#top">Back to top</a>
+  </div>
 </footer>
 
-<!-- Command palette -->
+<!-- Lightbox -->
+<dialog class="lightbox" id="shotBox" aria-label="HR dashboard screenshot">
+  <img src="images/hr-dashboard.jpg" alt="Full-size Awesome Chocolates HR dashboard." width="890" height="495">
+  <form method="dialog"><button class="btn btn-sm" type="submit">Close</button></form>
+</dialog>
+
+<!-- Quick navigation -->
 <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Quick navigation" hidden>
   <div class="palette-box">
-    <input id="palInput" type="text" placeholder="Type to jump: projects, teaching, GitHub…" autocomplete="off" aria-controls="palList">
+    <input id="palInput" type="text" placeholder="Where to? Try “dashboard” or “GitHub”" autocomplete="off" aria-controls="palList">
     <ul id="palList" role="listbox"></ul>
-    <p class="palette-foot"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open <kbd>Esc</kbd> close</p>
+    <p class="palette-foot"><kbd>↑</kbd><kbd>↓</kbd> move &nbsp; <kbd>Enter</kbd> go &nbsp; <kbd>Esc</kbd> close</p>
   </div>
 </div>
+
+<div class="tip" id="tip" role="status" hidden></div>
 
 <script src="script.js"></script>
 </body>
