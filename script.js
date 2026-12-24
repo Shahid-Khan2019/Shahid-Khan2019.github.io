@@ -500,6 +500,7 @@
   const items = [
     ["About me", "Section", go("about")],
     ["AI recruitment system (FYP)", "Project", goTab("fyp")],
+    ["AI law chatbot (RAG)", "Project", goTab("law")],
     ["HR dashboard (Tableau)", "Project", goTab("hr")],
     ["Legal clause similarity", "Project", goTab("legal")],
     ["Facial affect recognition", "Project", goTab("face")],
