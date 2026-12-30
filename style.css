@@ -241,7 +241,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .shot::before,.shot::after{content:"";position:absolute;width:90px;height:24px;background:rgba(255,216,77,.75);z-index:1}
 .shot::before{top:-10px;left:-14px;transform:rotate(-28deg)}
 .shot::after{bottom:-8px;right:-14px;transform:rotate(-24deg)}
-.shot-cap{display:block;color:var(--red-pen);font-size:1.3rem;margin-top:10px;text-align:right}
+.shot-cap{display:block;color:var(--red-pen);font-size:1.3rem;margin-top:14px;text-align:left;padding-left:8px}
 .insights{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .insights li{padding:12px 16px;background:var(--paper);border-left:5px solid var(--orange);border-radius:0 10px 10px 0;font-size:.98rem}
 .insights li:nth-child(even){border-left-color:var(--blue)}
@@ -256,7 +256,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .bar-row{display:grid;grid-template-columns:150px 1fr 30px;align-items:center;gap:10px;font-size:.88rem;padding:3px 4px;border-radius:6px;cursor:default;outline:none}
 .bar-row:hover,.bar-row:focus-visible{background:var(--paper)}
 .bar-track{height:14px;position:relative}
-.bar-fill{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:0 4px 4px 0;transform-origin:left;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--blue);border-radius:0 4px 4px 0;transform-origin:left;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .bar-row:hover .bar-fill,.bar-row:focus-visible .bar-fill{background:#244b80}
 .bar-row b{font-variant-numeric:tabular-nums;text-align:right}
 .split{display:flex;gap:2px;height:42px}
@@ -294,13 +294,13 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .acc-card svg{width:170px;height:170px;margin:0 auto;transform:rotate(-90deg)}
 .ring-bg{fill:none;stroke:var(--paper);stroke-width:12}
 .ring{fill:none;stroke:var(--berry);stroke-width:12;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
-.acc-card strong{display:block;font-size:2.2rem;margin-top:-112px;margin-bottom:62px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.acc-card strong{display:block;font-size:1.85rem;margin-top:-112px;margin-bottom:62px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .acc-card > span{display:block;font-size:.9rem;color:var(--muted)}
 .acc-note{color:var(--red-pen)!important;font-size:1.3rem!important;margin-top:8px;transform:rotate(-3deg)}
 
 /* Face */
 .face-grid{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:36px;align-items:center;margin-top:24px}
-#vaPlane{width:100%;cursor:crosshair;touch-action:none;border-radius:50%}
+#vaPlane{width:100%;cursor:crosshair;touch-action:none}
 .va-ring{fill:var(--paper);stroke:var(--ink);stroke-width:2}
 .va-ring.faint{fill:none;stroke:var(--line);stroke-dasharray:4 5}
 .va-axis{stroke:var(--line);stroke-width:1.5}
@@ -356,8 +356,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .cards time{font-family:var(--hand);font-weight:700;font-size:1.35rem;color:var(--c)}
 .cards h3{font-size:1.2rem;margin:2px 0 8px}
 .cards p{font-size:.93rem;color:var(--ink-soft);margin:0}
-.key{display:flex;flex-wrap:wrap;gap:18px;font-size:.88rem;color:var(--ink-soft)}
-.key span::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:8px;vertical-align:-1px}
+.tl-key{display:flex;flex-wrap:wrap;gap:18px;font-size:.88rem;color:var(--ink-soft)}
+.tl-key span::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:8px;vertical-align:-1px}
 .k-lab::before{background:var(--blue)}.k-school::before{background:var(--orange)}.k-admin::before{background:var(--berry)}
 
 /* ---------- Toolkit keyboard ---------- */
@@ -464,7 +464,10 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 @media (max-width: 720px){
   .nav nav{display:none}
   .jump{margin-left:auto}
-  .chart-frame{margin-left:26px;min-height:300px}
+  .chart-frame{margin-left:26px;min-height:340px}
+  .hero-name{font-size:21vw;top:52%}
+  .cluster-legend span{font-size:1.25rem}
+  .hero-name span{display:block}
   .axis-y{font-size:1.1rem;left:-28px}
   .axis-x span:nth-child(2),.axis-x span:nth-child(4){display:none}
   .note-hover{top:3%;right:2%;font-size:1.2rem}
