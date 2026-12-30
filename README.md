@@ -20,4 +20,3 @@ Keep the `images` folder: upload it with the other files so the dashboard pictur
 
 ## Editing
 All text is in `index.html`. Colours are at the top of `style.css` (`--c1`, `--c2`, `--c3`).
-
