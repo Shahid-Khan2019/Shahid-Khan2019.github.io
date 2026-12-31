@@ -218,6 +218,31 @@
     });
   });
 
+
+  /* ---------- Qanoon AI: pipeline + search modes ---------- */
+  (() => {
+    const steps = $$("#lawFlow li"), info = $("#lawInfo");
+    let i = 0, auto = !reduce;
+    const light = (n) => { steps.forEach((s, j) => s.classList.toggle("lit", j === n)); info.textContent = $("button", steps[n]).dataset.info; };
+    light(0);
+    setInterval(() => { if (!auto || $("#panel-law").hidden) return; i = (i + 1) % steps.length; light(i); }, 4200);
+    steps.forEach((s, j) => $("button", s).addEventListener("click", () => { auto = false; i = j; light(j); }));
+
+    const out = {
+      vec:  ["Can rank passages about similar topics above the exact section you asked for.", "Finds passages about the same idea, even when they use different words.", true, false],
+      bm:   ["Matches the section number exactly.", "Misses passages that use different words from the question.", false, true],
+      both: ["Keyword search catches the exact section, meaning search fills in around it.", "Meaning search finds the idea, keyword search adds exact terms. The best 10 are kept.", false, false],
+    };
+    const a = $("#modeA"), b = $("#modeB"), btns = $$(".mode");
+    const set = (m) => {
+      btns.forEach((x) => { const on = x.dataset.m === m; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+      const [ta, tb, pa, pb] = out[m];
+      a.textContent = ta; b.textContent = tb; a.classList.toggle("part", pa); b.classList.toggle("part", pb);
+    };
+    btns.forEach((x) => x.addEventListener("click", () => set(x.dataset.m)));
+    set("vec");
+  })();
+
   /* ---------- FYP ---------- */
   (() => {
     const steps = $$("#fypFlow li");
@@ -499,6 +524,7 @@
   const open = (u) => () => window.open(u, "_blank", "noopener");
   const items = [
     ["About me", "Section", go("about")],
+    ["Qanoon AI law chatbot", "Project", goTab("law")],
     ["AI recruitment system (FYP)", "Project", goTab("fyp")],
     ["HR dashboard (Tableau)", "Project", goTab("hr")],
     ["Legal clause similarity", "Project", goTab("legal")],

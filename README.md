@@ -19,4 +19,4 @@ Keep the `images` folder: upload it with the other files so the dashboard pictur
 4. Wait about a minute. Your site will be live at the link shown on that page.
 
 ## Editing
-All text is in `index.html`. Colours are at the top of `style.css` (`--c1`, `--c2`, `--c3`).
+All text is in `index.html`. Colours are at the top of `style.css` (`--blue`, `--orange`, `--berry`, `--yellow`).

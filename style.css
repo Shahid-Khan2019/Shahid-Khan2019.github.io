@@ -496,3 +496,26 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ---------- Qanoon AI panel ---------- */
+.head-links{display:flex;flex-wrap:wrap;gap:10px}
+.law-facts{list-style:none;margin:22px 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.law-facts li{padding:14px 16px;background:var(--paper);border:2px solid var(--ink);border-radius:12px}
+.law-facts b{display:block;font-size:1.6rem;line-height:1.1;letter-spacing:-.02em}
+.law-facts span{font-size:.88rem;color:var(--ink-soft)}
+#lawFlow{margin-top:8px}
+#lawInfo{margin-top:14px;min-height:5.2em}
+.rag-modes{margin-top:26px;padding:22px;border:2px dashed var(--line);border-radius:16px}
+.rag-modes .note-inline{margin-top:0}
+.mode-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.mode{cursor:pointer;padding:9px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--sheet);font-weight:600;border-bottom-width:5px;transition:transform .06s,border-bottom-width .06s,background .15s}
+.mode:hover{background:#fffbea}
+.mode.on{background:var(--yellow);transform:translateY(3px);border-bottom-width:2px}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mode-card{padding:16px;background:var(--paper);border-radius:12px;border:2px solid var(--ink)}
+.mode-card h4{font-size:1rem;margin-bottom:6px}
+.mode-q{font-weight:600;color:var(--blue);margin-bottom:10px}
+.mode-out{margin:0;padding-left:12px;border-left:4px solid var(--mint);transition:border-color .3s}
+.mode-out.part{border-left-color:var(--orange)}
+.law-note{margin-top:18px}
+@media (max-width:980px){.law-facts{grid-template-columns:1fr 1fr}.mode-grid{grid-template-columns:1fr}}

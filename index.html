@@ -86,7 +86,7 @@
     <li class="sticky s-yellow"><b>98.25%</b><span>test accuracy on legal clause similarity, attention BiLSTM</span></li>
     <li class="sticky s-blue"><b>6</b><span>university labs and courses I've taught or assisted</span></li>
     <li class="sticky s-pink"><b>3 yrs</b><span>teaching alongside my degree, every semester since Fall 2023</span></li>
-    <li class="sticky s-white"><b>5</b><span>end-to-end projects, from a data warehouse to an AI interviewer</span></li>
+    <li class="sticky s-white"><b>6</b><span>end-to-end projects, from a data warehouse to a law chatbot</span></li>
   </ul>
 </section>
 
@@ -97,7 +97,8 @@
     <p class="intro">Every project here can be played with. Open a folder.</p>
 
     <div class="folders" role="tablist" aria-label="Projects">
-      <button role="tab" id="tab-fyp" aria-controls="panel-fyp" aria-selected="true" style="--tab:var(--yellow)"><small>Final year project</small>AI recruitment system</button>
+      <button role="tab" id="tab-law" aria-controls="panel-law" aria-selected="true" style="--tab:var(--ink)"><small>Generative AI · RAG</small>Qanoon AI law chatbot</button>
+      <button role="tab" id="tab-fyp" aria-controls="panel-fyp" aria-selected="false" tabindex="-1" style="--tab:var(--yellow)"><small>Final year project</small>AI recruitment system</button>
       <button role="tab" id="tab-hr" aria-controls="panel-hr" aria-selected="false" tabindex="-1" style="--tab:var(--orange)"><small>Tableau</small>HR dashboard</button>
       <button role="tab" id="tab-legal" aria-controls="panel-legal" aria-selected="false" tabindex="-1" style="--tab:var(--berry)"><small>NLP</small>Legal clause similarity</button>
       <button role="tab" id="tab-face" aria-controls="panel-face" aria-selected="false" tabindex="-1" style="--tab:var(--blue)"><small>Computer vision</small>Facial affect</button>
@@ -106,8 +107,57 @@
 
     <div class="sheets">
 
+      <!-- LAW CHATBOT -->
+      <article class="sheet" role="tabpanel" id="panel-law" aria-labelledby="tab-law">
+        <header class="sheet-head">
+          <div>
+            <h3>Qanoon AI, a Pakistani law chatbot</h3>
+            <p class="sheet-sub">FastAPI, Gemini, FAISS + BM25 retrieval. Deployed on Render and Cloudflare.</p>
+          </div>
+          <div class="head-links">
+            <a class="btn btn-sm btn-yellow" href="https://ai-law-chatbot.i222019-shahid.workers.dev" target="_blank" rel="noopener">Try it live</a>
+            <a class="btn btn-sm" href="https://github.com/Shahid-Khan2019/ai-law-chatbot" target="_blank" rel="noopener">Open on GitHub</a>
+          </div>
+        </header>
+        <p class="sheet-desc">A legal information assistant for Pakistani law. You ask a question in English or Roman Urdu, it searches a library of Pakistani statutes, and Gemini writes a short answer that cites the exact passages it used. If the sources don't contain the answer, it says so instead of guessing.</p>
+
+        <ul class="law-facts">
+          <li><b>~4,200</b><span>statute passages indexed</span></li>
+          <li><b>2 ways</b><span>of searching every question</span></li>
+          <li><b>10</b><span>best passages sent to Gemini</span></li>
+          <li><b>30 / hour</b><span>question limit per visitor</span></li>
+        </ul>
+
+        <p class="hand note-inline">click a step to see what happens to your question</p>
+        <ol class="pipeline" id="lawFlow" aria-label="How a question is answered">
+          <li><button type="button" data-info="You type a question. Short follow-ups such as “what about its penalty?” are rewritten into a full question first, so the search knows what “its” means."><b>Question</b><span>English or Roman Urdu</span></button></li>
+          <li><button type="button" data-info="Two searches run at once. A vector search (FAISS with a BGE embedding model) finds passages that mean the same thing. A keyword search (BM25) finds passages that use the same words, such as an exact section number. Each returns its best 15."><b>Search twice</b><span>Meaning and keywords</span></button></li>
+          <li><button type="button" data-info="The two result lists are merged, duplicates are removed, and the 10 strongest passages are kept as numbered sources."><b>Merge</b><span>Keep the best 10</span></button></li>
+          <li><button type="button" data-info="Gemini gets only those numbered sources. Its instructions say: answer only from them, quote section numbers exactly, say plainly when the answer isn't there, and never invent sections, cases or penalties."><b>Gemini writes</b><span>Only from the sources</span></button></li>
+          <li><button type="button" data-info="The answer streams in word by word with [1], [2] citations. Click a citation to open the passage it came from, and your chats are saved in a sidebar in your browser."><b>Cited answer</b><span>Streamed, with sources</span></button></li>
+        </ol>
+        <p class="dw-info" id="lawInfo" aria-live="polite"></p>
+
+        <div class="rag-modes">
+          <p class="hand note-inline">why search two ways? pick a mode</p>
+          <div class="mode-btns" role="group" aria-label="Search mode">
+            <button type="button" class="mode on" data-m="vec" aria-pressed="true">Meaning only</button>
+            <button type="button" class="mode" data-m="bm" aria-pressed="false">Keywords only</button>
+            <button type="button" class="mode" data-m="both" aria-pressed="false">Both (what Qanoon AI does)</button>
+          </div>
+          <div class="mode-grid">
+            <div class="mode-card"><h4>Exact question</h4><p class="mode-q">“Section 302”</p><p class="mode-out" id="modeA"></p></div>
+            <div class="mode-card"><h4>Plain-words question</h4><p class="mode-q">“what can I do if my landlord won't return my deposit?”</p><p class="mode-out" id="modeB"></p></div>
+          </div>
+          <p class="fine">Illustration of the idea behind hybrid search. These are not measured results.</p>
+        </div>
+
+        <p class="fine law-note">Qanoon AI gives legal information, not legal advice, and says so in every answer.</p>
+        <ul class="labels"><li>Python</li><li>FastAPI</li><li>Gemini API</li><li>LangChain</li><li>FAISS</li><li>BM25</li><li>RAG</li><li>JavaScript</li><li>Render</li><li>Cloudflare</li></ul>
+      </article>
+
       <!-- FYP -->
-      <article class="sheet" role="tabpanel" id="panel-fyp" aria-labelledby="tab-fyp">
+      <article class="sheet" role="tabpanel" id="panel-fyp" aria-labelledby="tab-fyp" hidden>
         <header class="sheet-head">
           <div>
             <h3>AI-powered TA &amp; LD recruitment system</h3>
@@ -334,13 +384,13 @@
   <p class="intro">Press a key to see which projects used it.</p>
   <div class="keyboard">
     <div class="krow"><span class="krow-label">Python for ML</span>
-      <button class="key" data-p="legal face fyp">PyTorch</button><button class="key" data-p="face fyp">TensorFlow</button><button class="key" data-p="face">Keras</button><button class="key" data-p="fyp">Scikit-learn</button><button class="key" data-p="fyp legal">Pandas</button><button class="key" data-p="face legal">NumPy</button><button class="key" data-p="legal">NLTK</button><button class="key" data-p="face legal">Matplotlib</button>
+      <button class="key" data-p="legal face fyp">PyTorch</button><button class="key" data-p="face fyp">TensorFlow</button><button class="key" data-p="face">Keras</button><button class="key" data-p="fyp">Scikit-learn</button><button class="key" data-p="fyp legal">Pandas</button><button class="key" data-p="face legal">NumPy</button><button class="key" data-p="legal">NLTK</button><button class="key" data-p="law">FAISS</button><button class="key" data-p="law">LangChain</button><button class="key" data-p="law">Gemini API</button><button class="key" data-p="face legal">Matplotlib</button>
     </div>
     <div class="krow"><span class="krow-label">Data &amp; BI</span>
       <button class="key" data-p="dw fyp">MySQL</button><button class="key" data-p="dw">Database design</button><button class="key" data-p="dw">ETL &amp; OLAP</button><button class="key key-wide" data-p="hr">Tableau</button><button class="key" data-p="">Power BI</button>
     </div>
     <div class="krow"><span class="krow-label">Code &amp; web</span>
-      <button class="key" data-p="">C++ (OOP, STL, DSA)</button><button class="key" data-p="dw">Java</button><button class="key" data-p="fyp">HTML</button><button class="key" data-p="fyp">CSS</button>
+      <button class="key" data-p="">C++ (OOP, STL, DSA)</button><button class="key" data-p="dw">Java</button><button class="key" data-p="law">Python</button><button class="key" data-p="fyp law">HTML</button><button class="key" data-p="fyp law">CSS</button><button class="key" data-p="law">JavaScript</button><button class="key" data-p="law">FastAPI</button>
     </div>
     <div class="krow"><span class="krow-label">People</span>
       <button class="key" data-p="" data-note="Ran the admissions front desk team">Leadership</button><button class="key" data-p="" data-note="Six university labs and two schools">Teaching</button><button class="key" data-p="" data-note="Explaining code in labs every week">Communication</button>
@@ -348,7 +398,7 @@
   </div>
   <div class="used" aria-live="polite">
     <span class="used-label" id="usedLabel">Used in:</span>
-    <span data-k="fyp">Recruitment system</span><span data-k="hr">HR dashboard</span><span data-k="legal">Legal similarity</span><span data-k="face">Facial affect</span><span data-k="dw">Data warehouse</span>
+    <span data-k="law">Qanoon AI</span><span data-k="fyp">Recruitment system</span><span data-k="hr">HR dashboard</span><span data-k="legal">Legal similarity</span><span data-k="face">Facial affect</span><span data-k="dw">Data warehouse</span>
   </div>
 </section>
 
